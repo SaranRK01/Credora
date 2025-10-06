@@ -2,7 +2,17 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const ee = require('@google/earthengine');
-const serviceAccount = require('./bluecarbon-472509-323c9f30a13f.json');
+const fs = require('fs');
+
+// Try to load service account credentials
+let serviceAccount;
+try {
+  serviceAccount = require('./bluecarbon-472509-323c9f30a13f.json');
+} catch (error) {
+  console.error('Service account credentials file not found. Please create the credentials file from the template.');
+  console.error('Copy bluecarbon-credentials-template.json to bluecarbon-472509-323c9f30a13f.json and fill in your credentials.');
+  process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;

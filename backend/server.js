@@ -7,7 +7,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // MongoDB connection string
-const mongoConnectionString = "mongodb+srv://rksaran2006:Saran%40192@saran.wsvwwra.mongodb.net/?retryWrites=true&w=majority&appName=Saran";
+//const mongoConnectionString = <use your connection string here>;
 
 // Middleware
 app.use(cors());
